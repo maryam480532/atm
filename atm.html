@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ATM Machine</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        
+        .left {
+            flex: 1;
+            background: url('images (1).jfif') no-repeat center center;
+            background-size: cover;
+        }
+
+        .right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px 0;
+            width: 80%;
+            font-size: 16px;
+        }
+
+        input[readonly] {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left"></div>
+        <div class="right">
+            <h2>Simple ATM Machine</h2>
+
+            
+            <input type="text" id="balance" readonly placeholder="Current Balance">
+
+            
+            <input type="password" id="pin" placeholder="Enter PIN">
+
+            
+            <input type="number" id="amount" placeholder="Enter amount to withdraw">
+
+            
+            <button onclick="handleWithdrawal()">Withdraw</button>
+
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <script>
+        
+        let userBalance = 20000;
+
+        
+        document.getElementById("balance").value = `Rs.${userBalance}`;
+
+        function atmMachine(balance, withdrawAmount, isPinCorrect = true) {
+            if (!isPinCorrect) return "Invalid PIN";
+            if (withdrawAmount <= 0) return "Invalid amount";
+            if (withdrawAmount > balance) return "Insufficient balance";
+            if (withdrawAmount % 1000 !== 0) return "Enter amount in multiples of 1000";
+            return balance - withdrawAmount;
+        }
+
+        function handleWithdrawal() {
+            const pinInput = document.getElementById("pin").value;
+            const amountInput = parseInt(document.getElementById("amount").value);
+            const messageDiv = document.getElementById("message");
+
+            const isPinCorrect = (pinInput === "2007");
+            const result = atmMachine(userBalance, amountInput, isPinCorrect);
+            if (typeof result === "number") {
+                userBalance = result; 
+                document.getElementById("balance").value = `₹${userBalance}`;
+                messageDiv.style.color = "green";
+                messageDiv.innerText = `Withdrawal successful! Remaining balance: Rs.${userBalance}`;
+            } else {
+                messageDiv.style.color = "red";
+                messageDiv.innerText = result;
+            }
+            document.getElementById("amount").value = "";
+            document.getElementById("pin").value = "";
+        }
+    </script>
+</body>
+</html>
